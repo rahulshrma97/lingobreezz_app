@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "816905214322",
+    "project_id": "lingobreezzapp",
+    "storage_bucket": "lingobreezzapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:816905214322:android:a5070a23c0ad80ea4625eb",
+        "android_client_info": {
+          "package_name": "com.example.lingobreezz_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDvu0M4znCrs8R_-CbrxJVsfL3_Ql-HiDg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
