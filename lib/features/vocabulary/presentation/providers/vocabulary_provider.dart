@@ -133,23 +133,52 @@ class VocabularyNotifier extends AsyncNotifier<List<Word>> {
     state = await AsyncValue.guard(() => _getWords.call());
   }
 
+  // Future<bool> addWord({
+  //   required String word,
+  //   required String meaning,
+  //   required String translation,
+  // }) async {
+  //   try {
+  //     await _saveWord.call(
+  //       word: word,
+  //       meaning: meaning,
+  //       translation: translation,
+  //     );
+  //     await loadWords();
+  //     return true;
+  //   } catch (_) {
+  //     return false;
+  //   }
+  // }
   Future<bool> addWord({
-    required String word,
-    required String meaning,
-    required String translation,
-  }) async {
-    try {
-      await _saveWord.call(
-        word: word,
-        meaning: meaning,
-        translation: translation,
-      );
-      await loadWords();
-      return true;
-    } catch (_) {
-      return false;
-    }
+  required String word,
+  required String meaning,
+  required String translation,
+}) async {
+  try {
+    await _saveWord.call(word: word, meaning: meaning, translation: translation);
+
+    // ✅ Optimistic update — seedha current list mein add karo
+    final currentList = state.value ?? [];
+    final newWord = Word(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      word: word.trim(),
+      meaning: meaning.trim(),
+      translation: translation.trim(),
+      createdAt: DateTime.now(),
+    );
+    state = AsyncValue.data([newWord, ...currentList]);
+
+    // Background mein quietly refresh (user ko wait nahi karna)
+    _getWords.call().then((words) {
+      state = AsyncValue.data(words);
+    });
+
+    return true;
+  } catch (_) {
+    return false;
   }
+}
 }
 
 final vocabularyProvider =
